@@ -32,9 +32,6 @@ main{width:100%;max-width:420px}
 .knop svg{flex:none;width:22px;height:22px;fill:currentColor;color:var(--teal-tekst)}
 .knop svg.lijn{fill:none;stroke:currentColor;stroke-width:1.8}
 
-/* melding bij Coming Soon */
-.melding{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:50;max-width:calc(100vw - 40px);padding:12px 22px;background:var(--teal);color:var(--zwart);font-weight:700;white-space:nowrap;transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity .3s ease-in-out,transform .3s ease-in-out,visibility 0s .3s}
-.melding.aan{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s ease-in-out,transform .3s ease-in-out}
 
 /* Laadscherm: zelfde als de website. De pagina blurt, VCTR YTH typt in, de blur trekt weg en de knoppen komen in beeld */
 .laad{display:none}
@@ -51,7 +48,6 @@ main{width:100%;max-width:420px}
  /* knoppen schuiven één voor één subtiel omhoog */
  .js:not(.af) .knop{opacity:.35;transform:translateY(14px)}
  .open:not(.af) .knop{opacity:1;transform:none;transition:opacity .7s var(--zacht) calc(var(--n)*80ms),transform .7s var(--zacht) calc(var(--n)*80ms)}}
-@media(prefers-reduced-motion:reduce){.melding,.melding.aan{transition:none}}
 @keyframes typ{to{opacity:1}}
 @keyframes cursor{0%{opacity:1}100%{opacity:1}}
 @keyframes cursor-laatst{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
@@ -72,12 +68,11 @@ main{width:100%;max-width:420px}
   <li><a class="knop" style="--n:0" href="https://www.instagram.com/victor.youth/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram<span class="sr"> (opent in nieuw tabblad)</span></a></li>
   <li><a class="knop" style="--n:1" href="https://www.tiktok.com/@victor.youth?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok<span class="sr"> (opent in nieuw tabblad)</span></a></li>
   <li><a class="knop" style="--n:2" href="https://youtube.com/@victoryouth?si=8-9SU-yA8AUJlWWf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube<span class="sr"> (opent in nieuw tabblad)</span></a></li>
-  <li><button class="knop" style="--n:3" type="button" id="binnenkort" aria-label="Website Victor Youth"><svg class="lijn" aria-hidden="true"><use href="#i-web"/></svg>Website V!CTOR YOUTH</button></li>
+  <li><a class="knop" style="--n:3" href="https://victoryouth.nl/" aria-label="Website Victor Youth"><svg class="lijn" aria-hidden="true"><use href="#i-web"/></svg>Website V!CTOR YOUTH</a></li>
   <li><a class="knop" style="--n:4" href="https://hhgapeldoorn.nl" target="_blank" rel="noopener"><svg class="lijn" aria-hidden="true"><use href="#i-web"/></svg>Website Victorkerk<span class="sr"> (opent in nieuw tabblad)</span></a></li>
  </ul>
 </main>
 
-<div class="melding" id="melding" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -91,13 +86,6 @@ main{width:100%;max-width:420px}
  if(document.fonts&&document.fonts.load)document.fonts.load('100px "Zing Rust"').then(start,start);else start();
  setTimeout(start,1500);
 
- var m=document.getElementById('melding'),klok;
- function verberg(){clearTimeout(klok);m.classList.remove('aan');setTimeout(function(){if(!m.classList.contains('aan'))m.textContent=''},350)}
- document.getElementById('binnenkort').addEventListener('click',function(){
-  clearTimeout(klok);m.textContent='';
-  setTimeout(function(){m.textContent='Coming Soon';m.classList.add('aan')},30);
-  klok=setTimeout(verberg,3200)});
- addEventListener('keydown',function(e){if(e.key==='Escape')verberg()});
 })();
 </script>
 </body>
